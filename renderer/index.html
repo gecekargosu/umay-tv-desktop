@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob: file:;" />
+  <title>UMAY TV</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">
+        <div class="logo">U</div>
+        <div class="brand-text">
+          <strong>UMAY TV</strong>
+          <span>canlı yayın</span>
+        </div>
+      </div>
+
+      <div class="search">
+        <input id="search" type="search" placeholder="Kanal ara ( / )" autocomplete="off" />
+      </div>
+
+      <nav class="filters">
+        <button class="filter active" data-filter="all">Tüm Kanallar <b id="cAll">0</b></button>
+        <button class="filter" data-filter="fav">Favoriler <b id="cFav">0</b></button>
+        <button class="filter" data-filter="recent">Son İzlenenler <b id="cRecent">0</b></button>
+      </nav>
+
+      <div class="groups" id="groups"></div>
+
+      <div class="side-footer">
+        <button id="btnMultiSide" class="ghost">⊞ Çoklu Ekran</button>
+        <span id="hint">F: tam ekran · Boşluk: duraklat</span>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">Tüm Kanallar</h1>
+          <p id="viewSub">120 kanal</p>
+        </div>
+        <div class="top-actions">
+          <button id="btnMulti" class="pill">⊞ Çoklu Ekran</button>
+          <button id="btnFullTop" class="pill">⛶ Tam Ekran</button>
+        </div>
+      </header>
+
+      <section id="grid" class="grid"></section>
+
+      <section id="multi" class="multi hidden">
+        <div class="multi-head">
+          <h2>Çoklu Ekran</h2>
+          <span>Soldan kanal seç, boş pencereye yerleşir. Her pencerenin sesini ayrı açabilirsin.</span>
+          <button id="multiClose" class="pill">Kanallara dön</button>
+        </div>
+        <div class="tiles" id="tiles"></div>
+      </section>
+
+      <section id="player" class="player hidden">
+        <video id="video" playsinline></video>
+        <div id="spinner" class="spinner hidden"></div>
+        <div id="playerError" class="p-error hidden"></div>
+
+        <div class="p-bar">
+          <button id="pBack" title="Kanallara dön (Esc)">←</button>
+          <button id="pPrev" title="Önceki kanal">⏮</button>
+          <button id="pPlay" title="Oynat / Duraklat (Boşluk)">⏸</button>
+          <button id="pNext" title="Sonraki kanal">⏭</button>
+          <div class="p-title">
+            <strong id="pName">—</strong>
+            <span id="pGroup"></span>
+          </div>
+          <div class="p-right">
+            <button id="pMute" title="Sesi kıs (M)">🔊</button>
+            <input id="pVolume" type="range" min="0" max="100" value="100" />
+            <button id="pPip" title="Pencere içinde pencere">⧉</button>
+            <button id="pFull" title="Tam ekran (F)">⛶</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../node_modules/hls.js/dist/hls.min.js"></script>
+  <script src="channels.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "umay-tv-desktop",
+  "productName": "UMAY TV",
+  "version": "1.0.0",
+  "description": "UMAY Multi TV - laptop icin canli TV ve radyo programi",
+  "main": "main.js",
+  "author": "Cengiz Kilic",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "hls.js": "^1.7.4"
+  }
+}
